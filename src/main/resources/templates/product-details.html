@@ -9,11 +9,17 @@
 <body>
     <div class="container mt-4">
         <div class="row">
-            <div class="col-md-12 mb-3">
-                <a href="/products" class="btn btn-secondary">Back to Products</a>
+            <div class="col-md-12 mb-3 d-flex justify-content-between">
+                <div>
+                    <a href="/products" class="btn btn-secondary">Back to Products</a>
+                </div>
+                <div>
+                    <a href="/" class="btn btn-outline-secondary me-2">Home</a>
+                    <a href="/blogs" class="btn btn-outline-primary">Blog</a>
+                </div>
             </div>
         </div>
-        
+
         <div class="row">
             <!-- Product Images -->
             <div class="col-md-5">
@@ -22,7 +28,7 @@
                         <div th:if="${product.image != null}" class="text-center mb-3">
                             <img th:src="${product.image}" alt="Product Image" class="img-fluid" style="max-height: 300px;">
                         </div>
-                        
+
                         <!-- Additional images if available -->
                         <div th:if="${!#lists.isEmpty(product.images)}" class="row mt-3">
                             <div th:each="img : ${product.images}" class="col-3 mb-2">
@@ -32,7 +38,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Product Details -->
             <div class="col-md-7">
                 <div class="card">
@@ -49,12 +55,12 @@
                                 <span class="badge bg-warning" th:if="${product.availability != 'In Stock' && product.availability != 'Out of Stock'}" th:text="${product.availability}"></span>
                             </p>
                         </div>
-                        
+
                         <div class="mb-3">
                             <h5>Description</h5>
                             <p th:text="${product.description}"></p>
                         </div>
-                        
+
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <h5>Category</h5>
@@ -65,7 +71,7 @@
                                 <p th:text="${product.brand}"></p>
                             </div>
                         </div>
-                        
+
                         <!-- Features -->
                         <div class="mb-3" th:if="${!#lists.isEmpty(product.features)}">
                             <h5>Features</h5>
@@ -73,7 +79,7 @@
                                 <li class="list-group-item" th:each="feature : ${product.features}" th:text="${feature}"></li>
                             </ul>
                         </div>
-                        
+
                         <!-- Sizes -->
                         <div class="mb-3" th:if="${!#lists.isEmpty(product.sizes)}">
                             <h5>Available Sizes</h5>
@@ -81,7 +87,7 @@
                                 <span th:each="size : ${product.sizes}" class="badge bg-secondary me-2 mb-2" th:text="${size}"></span>
                             </div>
                         </div>
-                        
+
                         <!-- Colors -->
                         <div class="mb-3" th:if="${!#lists.isEmpty(product.colors)}">
                             <h5>Available Colors</h5>
@@ -89,19 +95,19 @@
                                 <span th:each="color : ${product.colors}" class="badge bg-secondary me-2 mb-2" th:text="${color}"></span>
                             </div>
                         </div>
-                        
+
                         <!-- Material -->
                         <div class="mb-3" th:if="${product.material != null}">
                             <h5>Material</h5>
                             <p th:text="${product.material}"></p>
                         </div>
-                        
+
                         <!-- Age Range -->
                         <div class="mb-3" th:if="${product.ageRange != null}">
                             <h5>Age Range</h5>
                             <p th:text="${product.ageRange}"></p>
                         </div>
-                        
+
                         <!-- Tags -->
                         <div class="mb-3" th:if="${!#lists.isEmpty(product.tags)}">
                             <h5>Tags</h5>
@@ -109,7 +115,7 @@
                                 <span th:each="tag : ${product.tags}" class="badge bg-info me-2 mb-2" th:text="${tag}"></span>
                             </div>
                         </div>
-                        
+
                         <!-- Rating -->
                         <div class="mb-3" th:if="${product.rating != null}">
                             <h5>Rating</h5>
@@ -122,7 +128,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- Metadata -->
                         <div class="row mt-4 text-muted small">
                             <div class="col-md-6">
@@ -144,7 +150,7 @@
             </div>
         </div>
     </div>
-    
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ public class ProductWebController {
 
     // Get product by ID
     @GetMapping("/{id}")
-    public String getProductById(@PathVariable String id, Model model) {
+    public String getProductById(@PathVariable Long id, Model model) {
         Optional<Product> product = productRepository.findById(id);
         if (product.isPresent()) {
             model.addAttribute("product", product.get());
@@ -78,7 +78,7 @@ public class ProductWebController {
 
     // Show form to edit a product
     @GetMapping("/{id}/edit")
-    public String showEditForm(@PathVariable String id, Model model) {
+    public String showEditForm(@PathVariable Long id, Model model) {
         Optional<Product> product = productRepository.findById(id);
         if (product.isPresent()) {
             model.addAttribute("product", product.get());
@@ -92,7 +92,7 @@ public class ProductWebController {
 
     // Update a product
     @PostMapping("/{id}")
-    public String updateProduct(@PathVariable String id, @ModelAttribute Product product,
+    public String updateProduct(@PathVariable Long id, @ModelAttribute Product product,
                                @RequestParam(required = false) String featuresText,
                                @RequestParam(required = false) String imagesText,
                                @RequestParam(required = false) String sizesText,
@@ -168,7 +168,7 @@ public class ProductWebController {
 
     // Delete a product
     @GetMapping("/{id}/delete")
-    public String deleteProduct(@PathVariable String id) {
+    public String deleteProduct(@PathVariable Long id) {
         if (productRepository.existsById(id)) {
             productRepository.deleteById(id);
         }
